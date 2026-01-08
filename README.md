@@ -1,4 +1,13 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Full-Stack Template
+
+This is a template repository for building full-stack applications with [Next.js](https://nextjs.org) and [Prisma](https://www.prisma.io). It includes:
+
+- **Next.js** - Full-stack React framework with App Router
+- **Prisma** - Type-safe ORM for database operations
+- **Prisma Postgres** - Managed Postgres database
+- **NextAuth.js** - Authentication solution
+
+Use this template to quickly bootstrap full-stack Next.js projects with database integration.
 
 ## Getting Started
 
@@ -37,9 +46,9 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ---
 
-## Local dev with Docker, Prisma & NextAuth 🔧
+## Local Development with Prisma & NextAuth
 
-This project ships with a Docker Compose stack that runs Postgres and the Next.js app for local development.
+This template uses Prisma with Prisma Postgres for database management and NextAuth.js for authentication.
 
 Quick start:
 
@@ -47,37 +56,38 @@ Quick start:
 
 ```bash
 cp .env.example .env.local
-# edit .env.local to set GITHUB_ID/GITHUB_SECRET and NEXTAUTH_SECRET
+# edit .env.local to set DATABASE_URL, GITHUB_ID/GITHUB_SECRET and NEXTAUTH_SECRET
 ```
 
-2. Bring up the stack:
+2. Set up your Prisma Postgres database:
+   - Sign up at [Prisma Data Platform](https://console.prisma.io)
+   - Create a new Prisma Postgres database
+   - Copy the connection string to `DATABASE_URL` in `.env.local`
 
-```bash
-pnpm dev:docker
-# or
-# docker-compose up --build
-```
-
-3. Initialize Prisma (run locally or in your host shell):
+3. Initialize Prisma:
 
 ```bash
 pnpm prisma:generate
 pnpm prisma:migrate
-# or, if you prefer, pnpm db:push
 ```
 
 4. Create an OAuth app (GitHub) and set `GITHUB_ID` / `GITHUB_SECRET` in your `.env.local`.
 
-5. Visit `http://localhost:3000` and use Sign In → GitHub to authenticate.
+5. Run the development server:
+
+```bash
+pnpm dev
+```
+
+6. Visit `http://localhost:3000` and use Sign In → GitHub to authenticate.
 
 Notes:
-- Use `NEXTAUTH_SECRET` (generate with `openssl rand -base64 32`).
-- Database URL used by Docker Compose: `postgresql://prisma:prisma@db:5432/nextjs_interview_prep`.
-- The Prisma client is available at `src/lib/prisma.ts`.
+- Generate `NEXTAUTH_SECRET` with `openssl rand -base64 32`
+- The Prisma client is available at `src/lib/prisma.ts`
 
 ---
 
-## Next steps & recommended commands ✅
+## Prisma Commands
 
 - Generate Prisma client:
 
@@ -91,16 +101,22 @@ pnpm prisma:generate
 pnpm prisma:migrate
 ```
 
-- Seed the database (you may need `tsx` installed or run via `ts-node`):
+- Push schema changes to database (alternative to migrations):
+
+```bash
+pnpm db:push
+```
+
+- Open Prisma Studio to view/edit data:
+
+```bash
+pnpm prisma:studio
+```
+
+- Seed the database:
 
 ```bash
 pnpm tsx prisma/seed.ts
-```
-
-- Bring up the Docker stack (db + app):
-
-```bash
-pnpm dev:docker
 ```
 
 
